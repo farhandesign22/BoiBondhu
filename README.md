@@ -1,21 +1,42 @@
-# BoiBondhu
-*Every Book Deserves Another Story.* A book selling, donation, exchange and lending app for Sylhet.
+# BoiBondhu 📚
+> *Every Book Deserves Another Story.*
 
-**Tech:** Java 21, Swing, JDBC, MySQL, Maven
+BoiBondhu is a desktop application that helps book lovers in Sylhet sell, donate, exchange and lend books.
 
-**Features:** register/login (hashed passwords), add/delete books, availability, search and filter, show interest, book requests.
+## Features
+- **Secure authentication:** user registration and login with hashed passwords
+- **Book management:** add and delete listings, and set availability
+- **Discovery:** search and filter books
+- **Interaction:** show interest in a listed book
+- **Book requests:** request books you are looking for
 
-## Setup
-1. Run `database/schema.sql` in MySQL Workbench (it creates a new database; running it again will erase the data in this database).
-2. Enter your own MySQL password in the `db.properties` file.
-3. Open the folder in IntelliJ, reload Maven, and run `Main.java`.
+## Tech Stack
+| Component | Technology |
+|---|---|
+| Language | Java 21 |
+| User Interface | Swing |
+| Database | MySQL |
+| Database Access | JDBC |
+| Build Tool | Maven |
 
-## Team (SWE 8th)
-- Orpita Das Jui (251-134-038)
-- Shreya Kanu (251-134-017)
-- Farhan Hawlader (251-134-027)
+## Getting Started
 
-## Video Plan
-**Video 1 (code):** folder structure, schema.sql, the 4 tables in Workbench, DatabaseConnection, and one DAO method.
+### Prerequisites
+- JDK 21
+- MySQL Server and MySQL Workbench
+- IntelliJ IDEA (with Maven support)
 
-**Video 2 (demo, in your own voice):** 2 accounts, adding a book, search, showing interest, viewing the interested reader from the other account, book request, availability, delete.
+### Installation
+1. **Set up the database:** run `database/schema.sql` in MySQL Workbench.
+   > ⚠️ **Warning:** Running this script again will erase all existing data in the BoiBondhu database.
+2. **Configure the connection:** enter your MySQL password in `db.properties`.
+3. **Run the application:** open the project folder in IntelliJ IDEA, reload Maven, and run `Main.java`.
+
+## Team
+**SWE 8th**
+
+| Name | Student ID |
+|---|---|
+| Orpita Das Jui | 251-134-038 |
+| Shreya Kanu | 251-134-017 |
+| Farhan Hawlader | 251-134-027 |
