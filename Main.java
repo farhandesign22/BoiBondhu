@@ -17,6 +17,7 @@ public class Main {
     private final JFrame frame = new JFrame("BoiBondhu - Every Book Deserves Another Story");
     private final List<Runnable> refreshers = new ArrayList<>();
     private User me;
+    private InterestsPanel interests;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
@@ -66,11 +67,14 @@ public class Main {
 
     private void showHome() {
         refreshers.clear();
+        interests = new InterestsPanel(me, books, this::details);
+        Store.onInterest = interests::add;
+        refreshers.add(interests::reload);
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Home", homeTab(tabs));
         tabs.addTab("Browse Books", browseTab());
         tabs.addTab("My Books", myBooksTab());
-        tabs.addTab("Interested Readers", listTab(() -> books.interestsFor(me.id()), null, "Book", "Reader", "Phone", "Email"));
+        tabs.addTab("Interests", interests);
         tabs.addTab("Book Requests", listTab(books::requests, () -> {
             String[] v = form("Request a book", "Title", "Author");
             if (v != null) books.addRequest(me.id(), v[0], v[1]);
@@ -194,14 +198,11 @@ public class Main {
     private void details(Book b) {
         Object[] options = {"I'm interested", "Close"};
         String text = b.title() + "\nAuthor: " + b.author() + "\nType: " + b.type()
+                + (b.type().equals("SELL") ? "\nPrice: " + (int) b.price() + " BDT" : "")
                 + "\nOwner: " + b.owner() + "\nArea: " + b.area();
         int choice = JOptionPane.showOptionDialog(frame, text, "Book details", JOptionPane.DEFAULT_OPTION,
                 JOptionPane.PLAIN_MESSAGE, null, options, options[1]);
-        if (choice == 0) safe(() -> {
-            if (b.ownerId() == me.id()) throw new IllegalArgumentException("This is your own book");
-            books.addInterest(b.id(), me.id());
-            message("The owner can now see your interest");
-        });
+        if (choice == 0) interests.add(b);
     }
 
     private JComponent browseTab() {
@@ -304,7 +305,8 @@ public class Main {
         if (JOptionPane.showConfirmDialog(frame, p, title, JOptionPane.OK_CANCEL_OPTION) != 0) return null;
         String[] out = new String[labels.length];
         for (int i = 0; i < labels.length; i++) {
-            out[i] = fields[i].getText().trim();
+            out[i] = fields[i] instanceof JPasswordField secret
+                    ? new String(secret.getPassword()) : fields[i].getText().trim();
             if (out[i].isEmpty() && !labels[i].startsWith("Price") && !labels[i].equals("Author"))
                 throw new IllegalArgumentException(labels[i] + " is required");
         }
