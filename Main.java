@@ -82,6 +82,8 @@ public class Main {
         tabs.addChangeListener(e -> refreshers.forEach(Runnable::run));
         tabs.addTab("My Profile", profileTab());
         tabs.setUI(new javax.swing.plaf.basic.BasicTabbedPaneUI() {
+            @Override protected void paintTab(Graphics g, int placement, Rectangle[] rects, int index,
+                                              Rectangle iconRect, Rectangle textRect) { }
             @Override protected int calculateTabAreaHeight(int placement, int runs, int height) { return 0; }
             @Override protected void paintContentBorder(Graphics g, int placement, int selected) { }
             @Override protected Insets getContentBorderInsets(int placement) { return new Insets(0, 0, 0, 0); }
